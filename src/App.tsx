@@ -2,7 +2,6 @@ import { Component, lazy, Suspense, useCallback, useEffect, useState, type React
 import type { Scene } from "./scene/scene";
 import Nav from "./ui/Nav";
 import Hero from "./sections/Hero";
-import Aws from "./sections/Aws";
 import type { MindState } from "./mind/state";
 import SelectedWork from "./sections/SelectedWork";
 import About from "./sections/About";
@@ -82,7 +81,6 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <Aws />
         <Terminal setMind={setMind} reduced={reduced} />
         <Certifications />
         <Contact />
