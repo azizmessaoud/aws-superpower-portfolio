@@ -2,7 +2,6 @@ import { Component, lazy, Suspense, useCallback, useEffect, useState, type React
 import type { Scene } from "./scene/scene";
 import Nav from "./ui/Nav";
 import Hero from "./sections/Hero";
-import Aws from "./sections/Aws";
 import type { MindState } from "./mind/state";
 import SelectedWork from "./sections/SelectedWork";
 import About from "./sections/About";
@@ -82,14 +81,13 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <Aws />
         <Terminal setMind={setMind} reduced={reduced} />
         <Certifications />
         <Contact />
       </main>
       </MotionRoot>
       <footer className="footer">
-        <p>© 2026 Aziz Messaoud · Built for the AWS Student Builder Challenge</p>
+        <p>© 2026 Aziz Messaoud</p>
         <nav className="footer-links" aria-label="Footer">
           <a href="#terminal">Command line</a>
           <a href="https://github.com/azizmessaoud/aws-superpower-portfolio/blob/main/WRITEUP.md">Build write-up: what worked, what failed</a>

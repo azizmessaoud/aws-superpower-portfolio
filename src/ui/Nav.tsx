@@ -6,7 +6,6 @@ const LINKS = [
   ["about", "About"],
   ["skills", "Skills"],
   ["projects", "Projects"],
-  ["aws", "AWS"],
   ["certifications", "Certifications"],
   ["contact", "Contact"],
 ] as const;

@@ -510,28 +510,15 @@ test("keyboard: Tab reaches the question box, samples and answer; Enter submits"
   expect(ring).toBe("solid");
 });
 
-test("refresh and hash links land on the right section", async ({ page }) => {
-  for (const id of ["about", "skills", "projects", "aws", "certifications", "contact"]) {
+test("refresh and hash links land on the right section; the AWS section is gone", async ({ page }) => {
+  for (const id of ["about", "skills", "projects", "certifications", "contact"]) {
     await page.goto(`/#${id}`);
     await page.reload();
     await expect(page.locator(`#${id}`)).toBeVisible();
     expect(await page.evaluate((i) => Math.abs(document.getElementById(i)!.getBoundingClientRect().top) < innerHeight, id), id).toBe(true);
   }
-});
-
-test("the AWS section records the Amplify deployment and lists the other services as planned only", async ({ page }) => {
-  await page.goto("/#aws");
-  const sec = page.locator("#aws");
-  const status = sec.locator(".aws-status");
-  await expect(status).toContainText("Hosted with AWS Amplify Hosting");
-  await expect(status).toContainText("Endpoint checked");
-  await expect(status).toContainText("console build record: not captured yet"); /* a reachable address is not a console record */
-  await expect(status).not.toContainText("Not deployed yet");
-  await expect(sec.locator(".aws-status a")).toHaveAttribute("href", /amplifyapp\.com/);
-  await expect(sec.getByRole("heading", { name: "Planned, not connected" })).toBeVisible();
-  for (const svc of ["Amazon Bedrock", "AWS Lambda", "Amazon API Gateway"]) await expect(sec).toContainText(svc);
-  await expect(sec.getByRole("heading", { name: "Verified" })).toBeVisible();
-  await expect(sec.locator("a[href$='amplify.yml']")).toHaveCount(1);
+  await expect(page.locator("#aws")).toHaveCount(0);
+  await expect(page.locator("nav a[href='#aws']")).toHaveCount(0);
 });
 
 test("interacting with the animation never highlights the hero text, but the question box stays selectable", async ({ page }, info) => {
@@ -1359,7 +1346,7 @@ test("page background: text stays readable over every section and every part of 
   const dur = await v.evaluate((e: HTMLVideoElement) => { e.pause(); return e.duration; });
   /* where text can be: the hero's text blocks (its right side is deliberately open behind the brain), and each section's whole content box */
   const targets: [string, string][] = [["hero", "#top .hero-inner h1, #top .hero-lead, #top .eyebrow, #top .hero-avail, #top .ask-label, #top .ask-how, #top .ask-status, #top .ask-samples"],
-    ["selected", "#selected .inner"], ["about", "#about .inner"], ["skills", "#skills .inner"], ["projects", "#projects .inner"], ["aws", "#aws .inner"], ["terminal", "#terminal .inner"], ["certifications", "#certifications .inner"], ["contact", "#contact .inner"], ["footer", ".footer"]];
+    ["selected", "#selected .inner"], ["about", "#about .inner"], ["skills", "#skills .inner"], ["projects", "#projects .inner"], ["terminal", "#terminal .inner"], ["certifications", "#certifications .inner"], ["contact", "#contact .inner"], ["footer", ".footer"]];
   const f = (c: number) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
   const muted = (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fg-muted").trim())).replace("#", "");   /* read from the page, so the test follows the token */
   expect(muted).toMatch(/^[0-9a-f]{6}$/i);
@@ -1459,7 +1446,7 @@ test("page background: every section's ground is translucent so the video shows 
   await page.goto("/?hero=canvas&gov=off");
   await page.waitForTimeout(800);
   const alphas = (str: string) => [...str.matchAll(/rgba?\(([^)]+)\)/g)].map((m) => { const p = m[1].split(",").map((x) => parseFloat(x)); return p.length > 3 ? p[3] : 1; });
-  const sections = await page.evaluate(() => ["selected", "about", "skills", "projects", "aws", "terminal", "certifications", "contact"].map((id) => { const cs = getComputedStyle(document.getElementById(id)!); return { id, bg: cs.backgroundColor + " " + cs.backgroundImage }; }));
+  const sections = await page.evaluate(() => ["selected", "about", "skills", "projects", "terminal", "certifications", "contact"].map((id) => { const cs = getComputedStyle(document.getElementById(id)!); return { id, bg: cs.backgroundColor + " " + cs.backgroundImage }; }));
   for (const sec of sections) {
     const a = alphas(sec.bg).filter((x) => x > 0);                               /* ignore a fully transparent background-color */
     expect(a.length, `${sec.id} has a background`).toBeGreaterThan(0);
