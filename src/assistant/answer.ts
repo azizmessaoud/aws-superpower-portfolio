@@ -21,7 +21,7 @@ export interface Answer {
 }
 
 export const MAX_QUESTION = 200;
-const SUGGEST = "Ask about my projects (TraffiX, FlyRank, the HR prototype), internships, languages, certifications or AWS hosting status, or type help for the commands.";
+const SUGGEST = "Ask about my projects (TraffiX, FlyRank, the HR prototype), internships, languages, certifications or tools, or type help for the commands.";
 
 const AWS_SERVICES: { name: string; re: RegExp }[] = [
   { name: "Amazon Bedrock", re: /\bbedrock\b/i },

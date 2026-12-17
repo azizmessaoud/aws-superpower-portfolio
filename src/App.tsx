@@ -87,7 +87,7 @@ export default function App() {
       </main>
       </MotionRoot>
       <footer className="footer">
-        <p>© 2026 Aziz Messaoud · Built for the AWS Student Builder Challenge</p>
+        <p>© 2026 Aziz Messaoud</p>
         <nav className="footer-links" aria-label="Footer">
           <a href="#terminal">Command line</a>
           <a href="https://github.com/azizmessaoud/aws-superpower-portfolio/blob/main/WRITEUP.md">Build write-up: what worked, what failed</a>
