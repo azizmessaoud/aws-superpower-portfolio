@@ -4,7 +4,7 @@
 
 [Open the live site](https://main.d3j3qw8xj45viu.amplifyapp.com/) · [Build write-up](WRITEUP.md) · [Developer guide](docs/developer-guide.md)
 
-Built by [Aziz Messaoud](https://github.com/azizmessaoud) for the AWS Student Builder Challenge 2026. Hosted on AWS Amplify.
+Built by [Aziz Messaoud](https://github.com/azizmessaoud) for the AWS Student Builder Challenge 2026. Served from AWS Amplify Hosting (address checked on 6 November 2026; the console build record is not captured yet).
 
 ## The problem
 
@@ -30,7 +30,7 @@ flowchart LR
     D -->|"no evidence"| F["Not verified"]
 ```
 
-There is no language model in the answer path. Retrieval runs in the browser, so answers are repeatable and cost nothing.
+There is no language model in the answer path. Retrieval runs in the browser, so answers are repeatable and no question is sent to a server.
 
 ## Results
 
